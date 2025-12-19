@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackFlow Tracker Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .info {
+      background-color: #e7f3ff;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>TrackFlow Tracker Example</h1>
+  
+  <div class="info">
+    <p><strong>Session ID:</strong> <span id="sessionId">Loading...</span></p>
+    <p>This page is being tracked. Open the browser console to see tracking events.</p>
+  </div>
+
+  <h2>Test Interactions</h2>
+  <p>Click anywhere on this page or use the buttons below to generate events.</p>
+  
+  <button onclick="alert('Button clicked!')">Click Me</button>
+  <button onclick="window.location.href = '?page=2'">Navigate (Page 2)</button>
+  <button onclick="window.location.href = '?'">Navigate (Home)</button>
+
+  <h2>Instructions</h2>
+  <ol>
+    <li>Make sure the backend is running on <code>http://localhost:3001</code></li>
+    <li>Build the tracker: <code>pnpm --filter tracker build</code></li>
+    <li>This page will automatically track page views and clicks</li>
+    <li>Check the dashboard at <code>http://localhost:5173</code> to see the data</li>
+  </ol>
+
+  <!-- Include the tracking script -->
+  <script src="http://localhost:3001/tracker.browser.js"></script>
+  <script>
+    // Initialize tracker
+    if (window.TrackFlow) {
+      window.TrackFlow.init({
+        apiUrl: 'http://localhost:3001'
+      });
+      
+      // Display session ID
+      try {
+        const sessionId = localStorage.getItem('trackflow_session_id');
+        document.getElementById('sessionId').textContent = sessionId || 'Not found';
+      } catch (e) {
+        document.getElementById('sessionId').textContent = 'Error reading session';
+      }
+    } else {
+      console.error('TrackFlow tracker not loaded');
+      document.getElementById('sessionId').textContent = 'Tracker not loaded';
+    }
+  </script>
+</body>
+</html>
+

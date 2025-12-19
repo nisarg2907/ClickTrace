@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+    }
+    h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #1a1a1a;
+    }
+    .status {
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .status.active {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.inactive {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .info {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+    .url {
+      word-break: break-all;
+      font-size: 11px;
+      color: #888;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h3>TrackFlow Tracker</h3>
+  <div id="status" class="status">Checking...</div>
+  <div class="info">
+    <p>Tracking enabled on this page.</p>
+    <p>Open your dashboard to view analytics.</p>
+  </div>
+  <div id="currentUrl" class="url"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+

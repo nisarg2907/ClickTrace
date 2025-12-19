@@ -1,0 +1,28 @@
+{
+  "name": "trackflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "User analytics application - TrackFlow",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:backend": "turbo run dev --filter=backend",
+    "dev:frontend": "turbo run dev --filter=frontend",
+    "build": "turbo run build",
+    "start:backend": "turbo run start --filter=backend",
+    "lint": "turbo run lint",
+    "mongodb:up": "docker-compose up -d",
+    "mongodb:down": "docker-compose down",
+    "mongodb:logs": "docker-compose logs -f mongodb",
+    "mongodb:reset": "docker-compose down -v && docker-compose up -d"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=8"
+  },
+  "packageManager": "pnpm@10.23.0"
+}
+

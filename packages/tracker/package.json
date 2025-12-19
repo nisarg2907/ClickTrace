@@ -1,0 +1,15 @@
+{
+  "name": "tracker",
+  "version": "1.0.0",
+  "description": "Vanilla JS tracking script for TrackFlow",
+  "main": "dist/tracker.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/build-browser.js",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
+
